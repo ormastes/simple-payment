@@ -1,0 +1,15 @@
+package:
+  id: simple-payment
+  version: 0.1.0
+  license: Apache-2.0
+  repository: https://github.com/ormastes/simple-payment
+  runtime_profile: nogc_async_mut
+  entrypoints:
+    - src/card/card_types.spl
+    - src/card/card_validator.spl
+    - src/mod.spl
+  donor_repository: https://github.com/ormastes/simple
+  donor_branch: release/1.0.0
+  donor_commit: 3b2f68390a7fe343dfd8b7dcce7f36a4a206ac4a
+  tested_sdk: rc-1.0.0-rc.74
+  tested_target: linux-aarch64

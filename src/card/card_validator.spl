@@ -1,13 +1,15 @@
 use std.io_runtime
+use card_types.{CardBrand}
 
 fn luhn_check(card_number: text) -> bool:
     if card_number == "":
         return false
     var sum = 0
     var double_next = false
-    var i = card_number.length() - 1
+    val cs = card_number.chars()
+    var i = cs.len() - 1
     while i >= 0:
-        val ch = card_number.char_at(i)
+        val ch = cs[i]
         val digit = _char_to_digit(ch)
         if digit < 0:
             return false
@@ -58,7 +60,7 @@ fn detect_brand(card_number: text) -> CardBrand:
     return CardBrand.Unknown
 
 fn mask_card_number(card_number: text) -> text:
-    val len = card_number.length()
+    val len = card_number.byte_len()
     if len <= 4:
         return card_number
     val last4 = card_number.substring(len - 4, len)
@@ -72,31 +74,34 @@ fn validate_expiry(month: int, year: int) -> bool:
     return true
 
 fn extract_last4(card_number: text) -> text:
-    val len = card_number.length()
+    val len = card_number.byte_len()
     if len <= 4:
         return card_number
     return card_number.substring(len - 4, len)
 
 fn _char_to_digit(ch: text) -> int:
-    if ch == "0": return 0
-    if ch == "1": return 1
-    if ch == "2": return 2
-    if ch == "3": return 3
-    if ch == "4": return 4
-    if ch == "5": return 5
-    if ch == "6": return 6
-    if ch == "7": return 7
-    if ch == "8": return 8
-    if ch == "9": return 9
-    return -1
+    if ch == "0": return 0 as int
+    if ch == "1": return 1 as int
+    if ch == "2": return 2 as int
+    if ch == "3": return 3 as int
+    if ch == "4": return 4 as int
+    if ch == "5": return 5 as int
+    if ch == "6": return 6 as int
+    if ch == "7": return 7 as int
+    if ch == "8": return 8 as int
+    if ch == "9": return 9 as int
+    return -1 as int
 
 fn _text_to_int(s: text) -> int:
-    var result = 0
-    var i = 0
+    var result: int = 0 as int
+    var i: int = 0 as int
     while i < s.length():
         val d = _char_to_digit(s.char_at(i))
         if d < 0:
-            return 0
+            return 0 as int
         result = result * 10 + d
         i = i + 1
     return result
+
+export luhn_check, detect_brand, mask_card_number, validate_expiry, extract_last4
+
