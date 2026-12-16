@@ -42,3 +42,10 @@ bin/simple compile /path/to/simple-payment/src/card/card_validator.spl --format=
 ## Architecture
 
 See `doc/04_architecture/payment/mdsoc_payment_arch.md` and `doc/05_design/payment_public_api_decision.md`.
+
+## Pure-Simple UI Captures (Carbon 60-Icon v2 + WCAG AA/AAA Themes)
+
+| Theme | Contrast (Body / CTA) | Capture |
+|---|---|---|
+| `liquid_dark` | `17.43:1` / `4.59:1` | ![Simple Payment Liquid Dark](doc/screenshots/payment_checkout_liquid_dark.png) |
+| `aqua_light` | `17.65:1` / `5.30:1` | ![Simple Payment Aqua Light](doc/screenshots/payment_checkout_aqua_light.png) |
