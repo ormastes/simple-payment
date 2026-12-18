@@ -3,6 +3,7 @@ package:
   name: simple-payment
   version: 0.1.0
   license: Apache-2.0
+  description: Credit and payment access interface library for the Simple language
   repository: https://github.com/ormastes/simple-payment
   runtime_profile: nogc_async_mut
   entrypoints:
