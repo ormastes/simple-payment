@@ -17,6 +17,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  package-smoke:
+    name: Package and clean-room extraction (simple-payment)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify the unpublished package
+        env:
+          RELEASE_PUBLISHED: 'false'
+        run: bash scripts/package-release.sh
+
   build-and-test:
     name: Manifest, Build & No-Crash Test (simple-payment)
     runs-on: ubuntu-24.04
