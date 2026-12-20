@@ -1,7 +1,12 @@
 # Tracking — `simple-payment`
 
-Canonical issue tracker for new bugs, TODOs, and features in `simple-payment`:
-- GitHub Issues: https://github.com/ormastes/simple-payment/issues
+Use this repository's SDN files as the record of product work. Run the Simple tracking commands from this checkout.
+
+- Bugs use the [SDN database](bug/bug_db.sdn).
+- Todos use [the todo database](todo/todo_db.sdn).
+- Feature requests use [the feature database](feature/feature_db.sdn).
+
+Use [GitHub Issues](https://github.com/ormastes/simple-payment/issues) for external reports and link them from the local records.
 
 ## Provenance from `ormastes/simple`
 
