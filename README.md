@@ -1,51 +1,63 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ormastes/simple/release/1.0.0/assets/brand/simple-iceman.svg" width="72" alt="Simple"></p>
+
 # simple-payment
 
-**Canonical repository:** https://github.com/ormastes/simple-payment  
-**License:** Apache-2.0 (`LICENSE`)  
-**Runtime profile:** `nogc_async_mut`  
-**Issue Tracker:** https://github.com/ormastes/simple-payment/issues  
+A credit and payment access library for [Simple](https://github.com/ormastes/simple), written in pure Simple.
 
-Credit and payment access interface library for the Simple language. MDSOC+ architecture, SFM Trusted module, pure Simple implementation.
-
-## Provenance
-
-- **Donor repository:** `https://github.com/ormastes/simple` (`release/1.0.0` at `3b2f68390a7fe343dfd8b7dcce7f36a4a206ac4a`, path `src/lib/nogc_async_mut/payment/`)
-- **Legacy status in `ormastes/simple`:** Frozen in Phase 1 (new changes and issues belong here)
-- **Tested SDK:** `rc-1.0.0-rc.74` (`linux-aarch64`, Phase-3b `compile --format=smf`)
-
-## Public Card API Surface
-
-- `src/card/card_types.spl`: `export CardBrand` (`Visa`, `Mastercard`, `Amex`, `Discover`, `JCB`, `UnionPay`, `Unknown`)
-- `src/card/card_validator.spl`: `export luhn_check, detect_brand, mask_card_number, validate_expiry, extract_last4`
-- Private helpers (`_char_to_digit`, `_text_to_int`) remain unexported.
-- Design record: [doc/05_design/payment_public_api_decision.md](doc/05_design/payment_public_api_decision.md)
+Part of the Simple ecosystem: [simple](https://github.com/ormastes/simple) (language and compiler) and [simply](https://github.com/ormastes/simply).
 
 ## Features
 
-- **Gateway abstraction** — `authorize/capture/charge/refund/void/tokenize` across payment processors
-- **Tokenized vault** — PCI-aware card storage (never stores raw PAN/CVV)
-- **Card validation** — Luhn check, BIN detection, expiry validation (exported public API)
-- **HW terminal adapter** — CardReader trait for EMV/NFC/mag-stripe readers (M5)
-- **LLM agent tool & MCP tools** — token-only payment interface (M6)
-- **Store checkout & subscriptions** — web store module (M7)
+- Gateway abstraction (`authorize`, `capture`, `charge`, `refund`, `void`, `tokenize`) with local, Stripe, PayPal and BTCPay connectors, a circuit breaker and a webhook handler
+- Tokenized vault (in-memory and encrypted) that never stores raw card numbers or CVV
+- Card validation: Luhn check, brand detection, number masking, expiry validation
+- Card reader trait with EMV, NFC and magnetic-stripe adapters and P2PE support
+- Token-only payment tool for LLM agents and MCP tools, with authorization flow and rate limiting
+- Store checkout and subscriptions
 
-## Standalone & External Consumer Check (`rc-1.0.0-rc.74`)
+Runtime profile: `nogc_async_mut`.
 
-From an installed `rc-1.0.0-rc.74` SDK root:
+## Status
+
+Early (version 0.1.0). Public registry distribution is not available yet; consume the library from a source checkout.
+
+## Quick start
+
+With the Simple SDK installed, compile the card validator:
 
 ```sh
-bin/simple compile /path/to/simple-payment/src/card/card_validator.spl --format=smf -o /tmp/card_validator.smf
+simple compile src/card/card_validator.spl --format=smf -o card_validator.smf
 ```
 
-> **SPM / Registry note:** `package.sdn` prepares package metadata for `simple-payment`. Public `simple_registry` index/install distribution is currently pending (see `ormastes/simple_registry` `9650bee`), so Phase 1 proves external consumption via clean source checkout compilation.
+Public card API:
 
-## Architecture
+- `src/card/card_types.spl` exports `CardBrand` (`Visa`, `Mastercard`, `Amex`, `Discover`, `JCB`, `UnionPay`, `Unknown`)
+- `src/card/card_validator.spl` exports `luhn_check`, `detect_brand`, `mask_card_number`, `validate_expiry`, `extract_last4`
 
-See `doc/04_architecture/payment/mdsoc_payment_arch.md` and `doc/05_design/payment_public_api_decision.md`.
+See [doc/05_design/payment_public_api_decision.md](doc/05_design/payment_public_api_decision.md) for the API decision record.
 
-## Pure-Simple UI Captures (Carbon 60-Icon v2 + WCAG AA/AAA Themes)
+## Layout
 
-| Theme | Contrast (Body / CTA) | Capture |
-|---|---|---|
-| `liquid_dark` | `17.43:1` / `4.59:1` | ![Simple Payment Liquid Dark](doc/screenshots/payment_checkout_liquid_dark.png) |
-| `aqua_light` | `17.65:1` / `5.30:1` | ![Simple Payment Aqua Light](doc/screenshots/payment_checkout_aqua_light.png) |
+| Path | Contents |
+|------|----------|
+| `src/card/`, `src/vault/` | Card types and validation, vault implementations |
+| `src/gateway/` | Gateway trait, connectors, circuit breaker, webhooks |
+| `src/hw/` | Card reader adapters and P2PE |
+| `src/agent/`, `src/mcp/` | LLM agent tool and MCP tools |
+| `src/store/`, `src/sfm/` | Checkout, subscriptions, trusted module |
+| `test/` | Specs |
+| `doc/` | Research, plan, architecture ([mdsoc_payment_arch.md](doc/04_architecture/payment/mdsoc_payment_arch.md)), design, guide |
+
+## Screenshots
+
+| Liquid Dark | Aqua Light |
+|---|---|
+| ![Checkout, Liquid Dark theme](doc/screenshots/payment_checkout_liquid_dark.png) | ![Checkout, Aqua Light theme](doc/screenshots/payment_checkout_aqua_light.png) |
+
+## Testing
+
+Specs are in `test/*_spec.spl` (card, gateway, vault, webhook, circuit breaker, agent, MCP tools, store and others) plus `test/03_system/app/enterprise/payment_boundary_spec.spl`. CI (`.github/workflows/ci.yml`) verifies the manifest and builds against the Simple SDK.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
