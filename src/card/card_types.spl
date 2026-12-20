@@ -1,5 +1,3 @@
-use std.io_runtime
-
 enum CardBrand:
     Visa
     Mastercard

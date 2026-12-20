@@ -36,6 +36,12 @@ Public card API:
 
 See [doc/05_design/payment_public_api_decision.md](doc/05_design/payment_public_api_decision.md) for the API decision record.
 
+Run the [card API consumer](test/fixtures/card_consumer/main.spl) from the root of a source checkout to check brand detection, masking, last-four extraction, and expiry validation:
+
+```sh
+simple run test/fixtures/card_consumer/main.spl
+```
+
 ## Layout
 
 | Path | Contents |

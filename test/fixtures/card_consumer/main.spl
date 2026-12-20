@@ -1,0 +1,16 @@
+# Source consumer for the standalone card API.
+use src.card.card_types.{CardBrand}
+use src.card.card_validator.{detect_brand, mask_card_number, validate_expiry, extract_last4}
+
+fn main() -> i64:
+    val test_card = "4111111111111111"
+    if detect_brand(test_card) != CardBrand.Visa:
+        panic("unexpected card brand")
+    if mask_card_number(test_card) != "****-****-****-1111":
+        panic("unexpected masked card number")
+    if extract_last4(test_card) != "1111":
+        panic("unexpected last four digits")
+    if not validate_expiry(12, 2030) or validate_expiry(13, 2030):
+        panic("unexpected expiry validation")
+    print "standalone card consumer passed"
+    0
